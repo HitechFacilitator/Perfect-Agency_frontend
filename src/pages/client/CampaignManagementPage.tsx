@@ -165,13 +165,13 @@ export default function CampaignManagementPage() {
 
   return (
     <section className="space-y-12">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+  <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="mb-2 text-4xl font-extrabold tracking-tighter text-on-surface md:text-5xl">Campagnes</h2>
+          <h2 className="mb-2 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-on-surface">Campagnes</h2>
           <p className="max-w-md font-medium text-on-surface-variant">
             Gérez et suivez vos campagnes actives pour piloter votre croissance avec précision.
           </p>
@@ -184,15 +184,14 @@ export default function CampaignManagementPage() {
           </button>
           <Link
             to="/client/campaigns/new"
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-primary to-primary-container px-6 py-3 font-bold text-white shadow-lg shadow-primary/20 transition-all hover:opacity-90"
-          >
+            className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-primary to-primary-container px-6 py-3 font-bold text-white shadow-lg shadow-primary/20 transition-all hover:opacity-90">
             <Plus size={16} />
             Nouvelle campagne
           </Link>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <StatsCard label="Portée active" value="2,4M" trend="+12% vs mois dernier" icon={TrendingUp} />
         <StatsCard label="Montant dépensé" value="$142,8k" subtext="Allocation budget T3" icon={DollarSign} />
         <StatsCard
@@ -204,15 +203,15 @@ export default function CampaignManagementPage() {
         />
       </div>
 
-      <div className="overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
-        <div className="flex flex-col gap-4 border-b border-neutral-50 px-8 py-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
+        <div className="flex flex-col gap-4 border-b border-neutral-50 px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:flex-row lg:items-center lg:justify-between">
           <h3 className="text-lg font-bold text-on-surface">Pipelines actifs</h3>
           <div className="flex flex-wrap items-center gap-2">
             {FILTERS.map((filter) => (
               <button
                 key={filter.key}
                 onClick={() => setActiveFilter(filter.key)}
-                className={`rounded-lg px-3 py-1 text-xs font-bold transition-all ${
+                className={`min-h-[38px] rounded-lg px-3 py-1 text-xs font-bold transition-all md:min-h-[44px] lg:px-4 ${
                   activeFilter === filter.key
                     ? 'bg-white text-on-surface shadow-sm'
                     : 'bg-neutral-100 text-neutral-500 hover:bg-neutral-200'
@@ -224,28 +223,71 @@ export default function CampaignManagementPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="bg-surface-container-low/50">
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-wider text-on-surface">Détails campagne</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-wider text-on-surface">Période</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-wider text-on-surface">Statut</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-wider text-on-surface">Performance</th>
-                <th className="px-8 py-5 text-right text-[10px] font-bold uppercase tracking-wider text-on-surface">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-50">
-              {filteredCampaigns.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="px-8 py-10 text-center text-sm font-semibold text-neutral-500">
-                    Aucune campagne ne correspond à ce filtre.
-                  </td>
+        {/* Mobile Cards */}
+        <div className="sm:hidden p-4 space-y-4">
+          {filteredCampaigns.length === 0 ? (
+            <div className="text-center py-12 text-sm font-semibold text-neutral-500">
+              Aucune campagne ne correspond à ce filtre.
+            </div>
+          ) : (
+            filteredCampaigns.map((campaign) => (
+              <motion.div key={campaign.id} className="rounded-lg border bg-white p-6 shadow-sm hover:shadow-md transition-shadow" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="flex-shrink-0 w-16 h-16 rounded-lg bg-neutral-100 overflow-hidden">
+                    <img src={campaign.image} alt={campaign.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-bold text-on-surface text-lg mb-1 truncate">{campaign.name}</h4>
+                    <p className="text-xs text-neutral-500 mb-3 line-clamp-2">{campaign.description}</p>
+                    <StatusBadge status={campaign.status} />
+                  </div>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-4 text-sm mb-4 p-3 bg-surface-container-low rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-neutral-500">Période:</span>
+                    <span className="font-medium">{campaign.startDate} {campaign.endDate ? `- ${campaign.endDate}` : ''}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-neutral-500">Performance:</span>
+                    <div className="flex items-center gap-2">
+                      <div className="h-2 w-20 bg-neutral-200 rounded-full overflow-hidden">
+                        <div className="h-full bg-primary rounded-full" style={{ width: `${campaign.performance}%` }}></div>
+                      </div>
+                      <span className="font-bold text-xs">{campaign.performance}%</span>
+                    </div>
+                  </div>
+                  <div className="text-xs text-neutral-400">{campaign.remainingDays}</div>
+                </div>
+                <div className="flex gap-2">
+                  <button className="flex-1 h-12 rounded-lg bg-surface-container px-4 text-sm font-bold text-on-surface transition-colors hover:bg-outline/10">
+                    Détails
+                  </button>
+                  <button className="flex items-center gap-1 h-12 px-4 rounded-lg text-neutral-400 hover:bg-neutral-100 transition-colors">
+                    <MoreVertical size={18} />
+                  </button>
+                </div>
+              </motion.div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden sm:block">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="bg-surface-container-low/50">
+                  <th className="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-on-surface">Détails campagne</th>
+                  <th className="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-on-surface">Période</th>
+                  <th className="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-on-surface">Statut</th>
+                  <th className="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-on-surface">Performance</th>
+                  <th className="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-right text-[10px] sm:text-xs font-bold uppercase tracking-wider text-on-surface">Actions</th>
                 </tr>
-              ) : (
-                filteredCampaigns.map((campaign) => (
+              </thead>
+              <tbody className="divide-y divide-neutral-50">
+                {filteredCampaigns.map((campaign) => (
                   <tr key={campaign.id} className="transition-colors hover:bg-neutral-50/50">
-                    <td className="px-8 py-6">
+                    <td className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
                       <div className="flex items-center gap-4">
                         <div className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-neutral-100">
                           <img
@@ -255,22 +297,22 @@ export default function CampaignManagementPage() {
                             referrerPolicy="no-referrer"
                           />
                         </div>
-                        <div>
-                          <p className="font-bold text-on-surface">{campaign.name}</p>
-                          <p className="text-xs text-neutral-500">{campaign.description}</p>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-bold text-on-surface truncate">{campaign.name}</p>
+                          <p className="text-xs text-neutral-500 line-clamp-2">{campaign.description}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-8 py-6">
+                    <td className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
                       <p className="text-sm font-medium text-on-surface">
                         {campaign.startDate} {campaign.endDate ? `- ${campaign.endDate}` : ''}
                       </p>
                       <p className="text-[10px] text-neutral-400">{campaign.remainingDays}</p>
                     </td>
-                    <td className="px-8 py-6">
+                    <td className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
                       <StatusBadge status={campaign.status} />
                     </td>
-                    <td className="px-8 py-6">
+                    <td className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
                       <div className="flex items-center gap-2">
                         <div className="h-1.5 max-w-[100px] flex-grow overflow-hidden rounded-full bg-neutral-100">
                           <div className="h-full bg-primary transition-all duration-1000" style={{ width: `${campaign.performance}%` }}></div>
@@ -278,16 +320,16 @@ export default function CampaignManagementPage() {
                         <span className="text-xs font-bold text-on-surface">{campaign.performance}%</span>
                       </div>
                     </td>
-                    <td className="px-8 py-6 text-right">
-                      <button className="rounded-lg p-2 text-neutral-400 transition-colors hover:bg-neutral-100">
+                    <td className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 text-right">
+                      <button className="min-h-[38px] rounded-lg p-2 text-neutral-400 transition-colors hover:bg-neutral-100 flex items-center justify-center">
                         <MoreVertical size={20} />
                       </button>
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div className="flex items-center justify-between border-t border-neutral-50 bg-surface-container-low/30 px-8 py-4">

@@ -145,11 +145,11 @@ function TransactionRow({
 
 export default function FinancePage() {
   return (
-    <section className="mx-auto w-full max-w-7xl space-y-12">
+    <section className="container mx-auto px-4 sm:px-6 lg:px-8 w-full max-w-7xl space-y-8 sm:space-y-12">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <h2 className="mb-2 text-5xl font-extrabold tracking-tighter text-on-primary-fixed">Finance & facturation</h2>
-          <p className="font-medium text-on-surface-variant">Suivez vos dépenses, vos paiements et l'historique complet des transactions.</p>
+          <h2 className="mb-2 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-on-primary-fixed">Finance & facturation</h2>
+          <p className="font-medium text-sm sm:text-base text-on-surface-variant">Suivez vos dépenses, vos paiements et l'historique complet des transactions.</p>
         </div>
         <div className="flex gap-4">
           <button className="rounded-xl bg-surface-container-high px-6 py-2.5 text-sm font-semibold text-on-primary-fixed transition-opacity hover:opacity-80">
@@ -165,7 +165,7 @@ export default function FinancePage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <MetricCard
           title="Dépenses totales"
           value="81 325 000 FCFA"

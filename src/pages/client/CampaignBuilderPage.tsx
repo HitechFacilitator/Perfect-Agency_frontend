@@ -159,12 +159,12 @@ export default function CampaignBuilderPage() {
   const isComplete = selectedServices.length >= 2
 
   return (
-    <section className="relative mx-auto w-full max-w-6xl py-4">
+    <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-4 sm:py-6 lg:py-8">
       <div className="mb-12">
         <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Créateur de campagne</p>
-            <h2 className="text-4xl font-extrabold tracking-tighter text-neutral-900 font-headline">Configuration de croissance</h2>
+            <p className="mb-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-primary">Créateur de campagne</p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-neutral-900 font-headline">Configuration de croissance</h2>
           </div>
           <div className="flex items-center gap-4">
             <Step number="01" label="Informations" />

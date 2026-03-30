@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { useState, useEffect } from 'react'
 import {
   BarChart3,
   Bell,
@@ -8,11 +9,13 @@ import {
   HelpCircle,
   LayoutDashboard,
   LogOut,
+  Menu,
   Plus,
   Rocket,
   Search,
   ShoppingBag,
   User,
+  X,
   type LucideIcon,
 } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -183,6 +186,13 @@ export default function DashboardLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const user = getStoredUser()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [])
 
   const currentDateLabel = new Intl.DateTimeFormat('fr-FR', {
     weekday: 'long',
@@ -257,7 +267,7 @@ export default function DashboardLayout() {
         </div>
       </aside>
 
-      <main className="flex min-w-0 flex-1 flex-col">
+      <main className="flex min-w-0 flex-1 flex-col relative">
         <header className="relative sticky top-0 z-20 overflow-hidden border-b border-slate-200 bg-white/95 px-4 py-4 backdrop-blur sm:px-8">
           <div className="pointer-events-none absolute -right-16 -top-20 h-40 w-40 rounded-full bg-brand-orange/10 blur-2xl" />
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -321,6 +331,51 @@ export default function DashboardLayout() {
         <section className="flex-1 p-4 sm:p-8">
           <Outlet />
         </section>
+
+        {/* Mobile Sidebar Menu */}
+        <button className="md:hidden fixed bottom-8 right-8 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-2xl hover:shadow-primary/30 active:scale-95 transition-all" onClick={() => setMobileMenuOpen(true)}>
+          <Menu size={24} />
+        </button>
+
+        {/* Mobile Menu Overlay */}
+        {mobileMenuOpen && (
+          <>
+            <div className="md:hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
+            <motion.aside 
+              initial={{ x: '100%' }}
+              animate={mobileMenuOpen ? { x: 0 } : { x: '100%' }}
+              transition={{ type: 'spring', damping: 25 }}
+              className="md:hidden fixed right-0 top-0 z-50 h-full w-80 bg-white shadow-2xl border-l border-slate-200"
+            >
+              <div className="flex items-center justify-between p-6 border-b border-slate-200">
+                <h2 className="text-xl font-bold">Menu</h2>
+                <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                  <X size={24} />
+                </button>
+              </div>
+              <nav className="flex-1 p-6 space-y-2 overflow-y-auto">
+                {NAVIGATION_ITEMS.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      className="flex items-center gap-4 p-4 rounded-xl transition-all hover:bg-slate-50"
+                      onClick={() => setMobileMenuOpen(false)}
+                      style={({ isActive }) => ({
+                        backgroundColor: isActive ? '#fef3c7' : 'transparent',
+                        borderLeft: isActive ? '4px solid #f97316' : 'none',
+                      })}
+                    >
+                      <Icon size={24} className="flex-shrink-0 text-slate-600" />
+                      <span className="text-lg font-semibold text-slate-900">{item.label}</span>
+                    </NavLink>
+                  )
+                })}
+              </nav>
+            </motion.aside>
+          </>
+        )}
       </main>
     </div>
   )

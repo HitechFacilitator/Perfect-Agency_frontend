@@ -101,11 +101,11 @@ function ActivityRow({ name, type, status, budget, progress, icon: Icon }: Activ
 
 export default function DashboardPage() {
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-8">
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex w-full max-w-7xl flex-col gap-6 sm:gap-8">
       <div className="flex items-end justify-between">
         <div className="flex flex-col gap-1">
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Suivi de performance</span>
-          <h2 className="text-5xl font-black tracking-tight text-slate-900 md:text-6xl">Dynamique de croissance</h2>
+          <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-slate-400">Suivi de performance</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-900">Dynamique de croissance</h2>
         </div>
         <Link
           to="/client/campaigns/new"
@@ -116,47 +116,107 @@ export default function DashboardPage() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <MetricCard title="Campagnes suivies" value="12" change="+2 vs le mois dernier" icon={Target} trend="up" />
         <MetricCard title="Campagnes actives" value="4" change="Diffusion en cours" icon={Zap} />
         <MetricCard title="Budget total alloué" value="9 120 000 XAF" change="ROAS moyen x4,2" icon={DollarSign} trend="up" />
       </div>
 
       <section className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-50 p-6">
-          <h3 className="font-bold text-slate-900">Activités suivies</h3>
-          <button className="text-xs font-bold text-brand-orange hover:underline">Voir toute l'activité</button>
+        <div className="px-4 sm:px-6 lg:px-8 flex items-center justify-between border-b border-slate-50 p-4 sm:py-6">
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900">Activités suivies</h3>
+          <button className="text-xs sm:text-sm font-bold text-brand-orange hover:underline h-10 px-4 min-w-[120px]">Voir toute l'activité</button>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="bg-slate-900 text-[10px] font-bold uppercase tracking-widest text-white">
-                <th className="px-6 py-3">Campagne</th>
-                <th className="px-6 py-3">Statut</th>
-                <th className="px-6 py-3">Budget</th>
-                <th className="px-6 py-3">Progression</th>
-                <th className="px-6 py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              <ActivityRow
-                name="Solstice d'été 2024"
-                type="Notoriété de marque globale"
-                status="ACTIF"
-                budget="2 700 000 XAF"
-                progress={65}
-                icon={Rocket}
-              />
-              <ActivityRow
-                name="Retargeting: collection automne"
-                type="Génération de leads"
-                status="EN_PAUSE"
-                budget="1 320 000 XAF"
-                progress={100}
-                icon={Target}
-              />
-            </tbody>
-          </table>
+        {/* Mobile Cards */}
+        <div className="sm:hidden p-4 space-y-4">
+          <motion.div className="rounded-xl border bg-white/50 p-4 shadow-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <div className="flex items-start gap-3 mb-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-slate-100 text-slate-400">
+                <Rocket size={18} />
+              </div>
+              <div className="flex-1">
+                <h4 className="font-bold text-slate-900 text-base mb-1">Solstice d'été 2024</h4>
+                <p className="text-xs text-slate-400 mb-2">Notoriété de marque globale</p>
+                <span className="rounded-full px-2 py-1 text-[10px] font-bold bg-orange-100 text-brand-orange">• ACTIF</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4 text-xs mb-3">
+              <div>
+                <span className="font-bold text-slate-900">2 700 000 XAF</span>
+                <p className="uppercase tracking-tight text-slate-400 text-[10px]">Budget mensuel</p>
+              </div>
+              <div className="flex flex-col gap-1">
+                <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div className="h-full bg-brand-orange rounded-full" style={{width: '65%'}}></div>
+                </div>
+                <span className="font-bold text-slate-400 text-[10px]">65% livré</span>
+              </div>
+            </div>
+            <button className="w-full h-11 rounded-lg bg-slate-100 px-4 text-xs font-bold text-slate-900 transition-colors hover:bg-slate-200">
+              Voir détails
+            </button>
+          </motion.div>
+          <motion.div className="rounded-xl border bg-white/50 p-4 shadow-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{delay: 0.1}}>
+            <div className="flex items-start gap-3 mb-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-slate-100 text-slate-400">
+                <Target size={18} />
+              </div>
+              <div className="flex-1">
+                <h4 className="font-bold text-slate-900 text-base mb-1">Retargeting: collection automne</h4>
+                <p className="text-xs text-slate-400 mb-2">Génération de leads</p>
+                <span className="rounded-full px-2 py-1 text-[10px] font-bold bg-slate-100 text-slate-400">• EN PAUSE</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4 text-xs mb-3">
+              <div>
+                <span className="font-bold text-slate-900">1 320 000 XAF</span>
+                <p className="uppercase tracking-tight text-slate-400 text-[10px]">Budget mensuel</p>
+              </div>
+              <div className="flex flex-col gap-1">
+                <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div className="h-full bg-slate-300 rounded-full" style={{width: '100%'}}></div>
+                </div>
+                <span className="font-bold text-slate-400 text-[10px]">100% livré</span>
+              </div>
+            </div>
+            <button className="w-full h-11 rounded-lg bg-slate-100 px-4 text-xs font-bold text-slate-900 transition-colors hover:bg-slate-200">
+              Voir détails
+            </button>
+          </motion.div>
+        </div>
+        {/* Desktop Table */}
+        <div className="hidden sm:block">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="bg-slate-900 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-white">
+                  <th className="px-4 sm:px-6 py-3 text-left">Campagne</th>
+                  <th className="px-4 sm:px-6 py-3 text-left">Statut</th>
+                  <th className="px-4 sm:px-6 py-3 text-left">Budget</th>
+                  <th className="px-4 sm:px-6 py-3 text-left">Progression</th>
+                  <th className="px-4 sm:px-6 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ActivityRow
+                  name="Solstice d'été 2024"
+                  type="Notoriété de marque globale"
+                  status="ACTIF"
+                  budget="2 700 000 XAF"
+                  progress={65}
+                  icon={Rocket}
+                />
+                <ActivityRow
+                  name="Retargeting: collection automne"
+                  type="Génération de leads"
+                  status="EN_PAUSE"
+                  budget="1 320 000 XAF"
+                  progress={100}
+                  icon={Target}
+                />
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 

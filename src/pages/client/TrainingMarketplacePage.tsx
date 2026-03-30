@@ -238,8 +238,8 @@ function CTASection() {
 
 export default function TrainingMarketplacePage() {
   return (
-    <div className="mx-auto w-full max-w-7xl">
-      <section className="relative mb-12 overflow-hidden rounded-xl bg-black p-12 text-white">
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative mb-12 overflow-hidden rounded-xl bg-black p-6 sm:p-8 lg:p-12 text-white">
         <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-20">
           <svg className="h-full w-full fill-primary" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <path d="M44.7,-76.4C58.3,-69.2,70,-57.9,78.5,-44.5C87.1,-31.1,92.5,-15.5,91.2,-0.7C90,14.1,82.1,28.2,72.4,40.4C62.7,52.6,51.3,62.8,38.3,70.9C25.4,79.1,10.7,85.2,-4.1,92.3C-18.9,99.3,-33.7,107.4,-46.8,104.5C-59.8,101.5,-71,87.6,-79,72.9C-87,58.3,-91.7,42.9,-93.6,27.5C-95.6,12.1,-94.7,-3.3,-91,-18.2C-87.3,-33.1,-80.7,-47.5,-70.5,-59C-60.2,-70.5,-46.3,-79.1,-32,-85.8C-17.7,-92.4,-3,-97.2,11.3,-95.3C25.6,-93.4,44.7,-76.4,44.7,-76.4Z" transform="translate(100 100)" />
@@ -247,17 +247,17 @@ export default function TrainingMarketplacePage() {
         </div>
         <div className="relative z-10 max-w-2xl">
           <span className="mb-4 block text-xs font-bold uppercase tracking-widest text-primary-container">Écosystème de compétences</span>
-          <h2 className="mb-6 text-5xl font-extrabold leading-tight font-headline">Formation professionnelle & montée en puissance</h2>
-          <p className="text-lg leading-relaxed text-white/70">
+          <h2 className="mb-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight font-headline">Formation professionnelle & montée en puissance</h2>
+          <p className="text-base sm:text-lg leading-relaxed text-white/70">
             Développez vos équipes avec des parcours conçus par des experts terrain, du SEO tactique à la stratégie exécutive.
           </p>
         </div>
       </section>
 
       <section className="mb-16">
-        <div className="mb-6 flex items-center justify-between">
-          <h3 className="text-2xl font-extrabold font-headline">Formations en cours</h3>
-          <div className="mx-8 h-px flex-1 bg-surface-container-high"></div>
+        <div className="mb-6 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
+          <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-headline">Formations en cours</h3>
+          <div className="w-full h-px flex-1 bg-surface-container-high lg:flex-none lg:w-auto lg:h-auto lg:invisible"></div>
           <span className="text-sm font-bold text-primary">2 programmes actifs</span>
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -268,17 +268,17 @@ export default function TrainingMarketplacePage() {
       </section>
 
       <section>
-        <div className="mb-10 flex items-center justify-between gap-4">
+        <div className="mb-10 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
           <div>
-            <h3 className="text-3xl font-extrabold font-headline">Place de marché formation</h3>
+            <h3 className="text-2xl sm:text-3xl lg:text-3xl font-extrabold font-headline">Place de marché formation</h3>
             <p className="mt-1 text-sm text-on-surface-variant">Renforcez vos compétences pour accélérer vos résultats business.</p>
           </div>
-          <div className="flex gap-2">
-            <button className="rounded-lg bg-surface-container-highest px-4 py-2 text-xs font-bold uppercase tracking-wider">Toutes les catégories</button>
-            <button className="rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-wider text-on-surface-variant transition-colors hover:bg-surface-container-low">
+          <div className="flex flex-wrap gap-2">
+            <button className="min-h-[38px] rounded-lg bg-surface-container-highest px-3 py-2 text-xs font-bold uppercase tracking-wider md:px-4">Toutes les catégories</button>
+            <button className="min-h-[38px] rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider text-on-surface-variant transition-colors hover:bg-surface-container-low md:px-4">
               Stratégie
             </button>
-            <button className="rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-wider text-on-surface-variant transition-colors hover:bg-surface-container-low">
+            <button className="min-h-[38px] rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider text-on-surface-variant transition-colors hover:bg-surface-container-low md:px-4">
               Marketing
             </button>
           </div>

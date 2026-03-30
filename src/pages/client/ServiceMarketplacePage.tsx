@@ -32,7 +32,7 @@ function ServiceCard({ icon: Icon, title, description, price }: ServiceCardProps
   return (
     <motion.div
       whileHover={{ y: -4 }}
-      className="group flex h-full flex-col rounded-xl border border-transparent bg-surface-container-lowest p-6 shadow-sm transition-all hover:border-primary-container"
+      className="group flex h-full flex-col rounded-xl border border-transparent bg-surface-container-lowest p-4 sm:p-6 md:p-8 shadow-sm transition-all hover:border-primary-container"
     >
       <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container-low transition-colors group-hover:bg-primary-container">
         <Icon className="text-primary transition-colors group-hover:text-white" size={24} />
@@ -53,12 +53,12 @@ export default function ServiceMarketplacePage() {
   const [cartCount, setCartCount] = useState(0)
 
   return (
-    <section className="mx-auto w-full max-w-7xl pb-8">
+    <section className="container mx-auto px-4 sm:px-6 lg:px-8 w-full max-w-7xl pb-6 sm:pb-8 lg:pb-12">
       <div className="mb-12 flex flex-col items-end justify-between gap-6 md:flex-row">
         <div className="max-w-2xl">
-          <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Place de services</span>
-          <h2 className="text-5xl font-extrabold leading-tight tracking-tighter text-neutral-900 font-headline">
-            Accélérez votre <br />
+          <span className="mb-2 block text-[10px] sm:text-sm font-bold uppercase tracking-[0.2em] text-primary">Place de services</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-neutral-900 font-headline">
+            Accélérez votre <br className="hidden sm:block" />
             <span className="italic text-primary">trajectoire de croissance.</span>
           </h2>
           <p className="mt-4 max-w-lg leading-relaxed text-on-surface-variant">
@@ -181,7 +181,7 @@ export default function ServiceMarketplacePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <ServiceCard
             icon={SearchCode}
             title="Audit SEO technique"
